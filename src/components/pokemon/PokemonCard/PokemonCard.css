@@ -1,23 +1,30 @@
 .pokemon-card {
   position: relative;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 2px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   overflow: hidden;
-  min-height: 280px;
+  min-height: 320px;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(10px);
 }
 
 .pokemon-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    0 12px 24px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   border-color: var(--primary-type-color, #68A090);
+  background: rgba(255, 255, 255, 0.98);
 }
 
 .pokemon-card:focus {
@@ -35,11 +42,13 @@
 
 .pokemon-card__id {
   font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-  background: rgba(107, 114, 128, 0.1);
-  padding: 4px 8px;
-  border-radius: 12px;
+  font-weight: 700;
+  color: #4b5563;
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.15) 0%, rgba(75, 85, 99, 0.1) 100%);
+  padding: 6px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(107, 114, 128, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .pokemon-card__types {
@@ -50,13 +59,17 @@
 
 .pokemon-card__type {
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   color: white;
-  padding: 2px 6px;
-  border-radius: 8px;
+  padding: 4px 8px;
+  border-radius: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 
+    0 3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .pokemon-card__image-container {
@@ -86,11 +99,13 @@
 }
 
 .pokemon-card__name {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   color: #1f2937;
-  margin: 0 0 12px 0;
+  margin: 0 0 16px 0;
   text-transform: capitalize;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.025em;
 }
 
 .pokemon-card__stats {
@@ -103,10 +118,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px;
-  background: rgba(255, 255, 255, 0.7);
-  border-radius: 8px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 12px 8px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
 }
 
 .pokemon-card__stat-label {
@@ -132,13 +149,14 @@
   height: 200%;
   background: radial-gradient(circle, var(--primary-type-color, #68A090) 0%, transparent 70%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease;
   pointer-events: none;
   z-index: -1;
+  filter: blur(20px);
 }
 
 .pokemon-card:hover .pokemon-card__glow {
-  opacity: 0.1;
+  opacity: 0.15;
 }
 
 /* Loading State */
@@ -315,8 +333,14 @@
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
   .pokemon-card {
-    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    background: rgba(31, 41, 55, 0.95);
+    border-color: rgba(75, 85, 99, 0.3);
     color: #f9fafb;
+  }
+  
+  .pokemon-card:hover {
+    background: rgba(31, 41, 55, 0.98);
+    border-color: var(--primary-type-color, #68A090);
   }
   
   .pokemon-card__name {
@@ -324,8 +348,8 @@
   }
   
   .pokemon-card__stat {
-    background: rgba(31, 41, 55, 0.7);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(31, 41, 55, 0.9) 0%, rgba(17, 24, 39, 0.8) 100%);
+    border-color: rgba(75, 85, 99, 0.3);
   }
   
   .pokemon-card__stat-value {
@@ -338,7 +362,8 @@
   
   .pokemon-card__id {
     color: #d1d5db;
-    background: rgba(209, 213, 219, 0.1);
+    background: linear-gradient(135deg, rgba(75, 85, 99, 0.2) 0%, rgba(55, 65, 81, 0.15) 100%);
+    border-color: rgba(75, 85, 99, 0.3);
   }
 }
 
