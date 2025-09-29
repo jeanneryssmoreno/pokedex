@@ -6,6 +6,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
 }
 
 .pokemon-detail__header {
@@ -70,24 +71,27 @@
 .pokemon-detail__content {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.2fr;
   gap: 0;
   position: relative;
   z-index: 2;
-  min-height: calc(100vh - 120px);
+  min-height: 70vh;
+  background: transparent;
+  align-items: center;
+  justify-items: center;
 }
 
 .pokemon-detail__image-section {
-  background: #f8fafc;
-  border-right: 1px solid #e2e8f0;
+  background: transparent;
+  border: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3rem;
-  padding: 3rem 2rem;
+  gap: 2rem;
+  padding: 0 2rem;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .pokemon-detail__image-section::before {
@@ -162,12 +166,17 @@
 }
 
 .pokemon-detail__info {
-  background: #ffffff;
-  padding: 3rem;
-  border-left: 1px solid #e2e8f0;
-  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.05);
+  background: rgba(255,255,255,0.92);
+  padding: 1.2rem 0.7rem;
+  border: none;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 14px;
+  font-size: 0.97rem;
 }
 
 .pokemon-detail__info::before {
@@ -226,9 +235,9 @@
 }
 
 .pokemon-detail__tab-content h3 {
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 1.1rem 0;
   color: #1e293b;
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   font-weight: 700;
   position: relative;
 }
@@ -282,7 +291,7 @@
 .pokemon-detail__stat-name {
   font-weight: 600;
   color: #64748b;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
@@ -290,7 +299,7 @@
 .pokemon-detail__stat-value {
   font-weight: 700;
   color: #1e293b;
-  font-size: 1.2rem;
+  font-size: 1rem;
 }
 
 .pokemon-detail__stat-bar {
@@ -379,9 +388,9 @@
 
 .pokemon-detail__about-label {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   color: #64748b;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -389,7 +398,7 @@
 
 .pokemon-detail__about-value {
   display: block;
-  font-size: 1.3rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #1e293b;
 }

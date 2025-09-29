@@ -88,6 +88,28 @@ const PokemonDetail = () => {
 
   const primaryType = pokemon.types[0]?.type.name || 'normal';
   const primaryTypeColor = getTypeColor(primaryType);
+  // Gradientes suaves por tipo
+  const typeGradients = {
+    normal: 'linear-gradient(135deg, #A8A77A 0%, #f8fafc 100%)',
+    fire: 'linear-gradient(135deg, #FF6F3C 0%, #FFD6B0 100%)',
+    water: 'linear-gradient(135deg, #4D91FF 0%, #B0E0FF 100%)',
+    electric: 'linear-gradient(135deg, #FFD600 0%, #FFFACD 100%)',
+    grass: 'linear-gradient(135deg, #63D471 0%, #BFFFC7 100%)',
+    ice: 'linear-gradient(135deg, #6DD6FF 0%, #E0F7FA 100%)',
+    fighting: 'linear-gradient(135deg, #E03A3E 0%, #F7B6B6 100%)',
+    poison: 'linear-gradient(135deg, #B567CE 0%, #E9D6F7 100%)',
+    ground: 'linear-gradient(135deg, #DDBB65 0%, #F7E9B6 100%)',
+    flying: 'linear-gradient(135deg, #89AAE3 0%, #E3F0FF 100%)',
+    psychic: 'linear-gradient(135deg, #FF6F91 0%, #FFD6E0 100%)',
+    bug: 'linear-gradient(135deg, #A6B91A 0%, #F6FFB0 100%)',
+    rock: 'linear-gradient(135deg, #B6A136 0%, #F7F1B6 100%)',
+    ghost: 'linear-gradient(135deg, #735797 0%, #E0D6F7 100%)',
+    dragon: 'linear-gradient(135deg, #6F35FC 0%, #B6B6F7 100%)',
+    dark: 'linear-gradient(135deg, #705746 0%, #D6C7B0 100%)',
+    steel: 'linear-gradient(135deg, #B7B7CE 0%, #E0E0F7 100%)',
+    fairy: 'linear-gradient(135deg, #F7B6F7 0%, #FFF0FA 100%)',
+  };
+  const detailBg = typeGradients[primaryType] || typeGradients['normal'];
   
   // Organizar estadísticas
   const stats = pokemon.stats.reduce((acc, stat) => {
@@ -113,7 +135,7 @@ const PokemonDetail = () => {
   return (
     <div 
       className="pokemon-detail"
-      style={{ '--primary-type-color': primaryTypeColor }}
+      style={{ '--primary-type-color': primaryTypeColor, background: detailBg }}
     >
       {/* Header */}
       <div className="pokemon-detail__header">
@@ -128,7 +150,7 @@ const PokemonDetail = () => {
 
       {/* Main Content */}
       <div className="pokemon-detail__content">
-        {/* Image Section */}
+        {/* Imagen y tipos a la izquierda */}
         <div className="pokemon-detail__image-section">
           <div className="pokemon-detail__image-container">
             <img
@@ -140,9 +162,7 @@ const PokemonDetail = () => {
               }}
             />
           </div>
-          
-          {/* Types */}
-          <div className="pokemon-detail__types">
+          <div className="pokemon-detail__types" style={{ marginTop: '1.2rem' }}>
             {pokemon.types.map((typeSlot, index) => (
               <span
                 key={index}
@@ -154,10 +174,8 @@ const PokemonDetail = () => {
             ))}
           </div>
         </div>
-
-        {/* Info Section */}
-        <div className="pokemon-detail__info">
-          {/* Tabs */}
+        {/* Info y tabs a la derecha */}
+        <div className="pokemon-detail__info" style={{ width: '100%', maxWidth: 600, margin: '0 auto', background: 'rgba(255,255,255,0.92)', borderRadius: 18, boxShadow: '0 4px 24px rgba(0,0,0,0.07)' }}>
           <div className="pokemon-detail__tabs">
             {tabs.map(tab => (
               <button
@@ -170,8 +188,6 @@ const PokemonDetail = () => {
               </button>
             ))}
           </div>
-
-          {/* Tab Content */}
           <div className="pokemon-detail__tab-content">
             {activeTab === 'stats' && (
               <div className="pokemon-detail__stats">
@@ -199,7 +215,6 @@ const PokemonDetail = () => {
                 </div>
               </div>
             )}
-
             {activeTab === 'moves' && (
               <div className="pokemon-detail__moves">
                 <h3>Movimientos Principales</h3>
@@ -217,7 +232,6 @@ const PokemonDetail = () => {
                 </div>
               </div>
             )}
-
             {activeTab === 'about' && (
               <div className="pokemon-detail__about">
                 <h3>Información General</h3>
