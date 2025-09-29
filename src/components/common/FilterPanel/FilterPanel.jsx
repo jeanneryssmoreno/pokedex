@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import './FilterPanel.css'; // Importa los estilos modernos y animaciones
 
 const POKEMON_TYPES = [
   'normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'

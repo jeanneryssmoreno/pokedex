@@ -1,2 +1,37 @@
-.filter-panel { display: flex; gap: 8px; margin: 8px 0; }
-.filter-panel select { padding: 6px; border-radius: 4px; border: 1px solid #ccc; }
+
+/* FilterPanel moderno y responsivo */
+/* FilterPanel moderno, con animaciones suaves y detalles visuales */
+.filter-panel {
+	display: flex;
+	gap: 1rem;
+	margin: 1.5rem auto 2rem auto;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	background: var(--card-bg, #fff);
+	border-radius: 20px;
+	box-shadow: 0 2px 16px rgba(56,189,248,0.06);
+	padding: 0.5rem 1.5rem;
+	transition: box-shadow 0.3s;
+}
+.filter-panel:focus-within {
+	box-shadow: 0 4px 24px rgba(99,102,241,0.13);
+}
+
+.filter-panel select {
+	padding: 0.7rem 1.2rem;
+	border-radius: 20px;
+	border: 1.5px solid var(--card-border, #e2e8f0);
+	background: var(--card-bg, #fff);
+	color: var(--text-main, #1e293b);
+	font-size: 1.05rem;
+	outline: none;
+	transition: border 0.3s, background 0.3s, color 0.3s, box-shadow 0.2s;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+	min-width: 180px;
+}
+.filter-panel select:focus {
+	border-color: #38bdf8;
+	background: var(--bg-secondary, #e2e8f0);
+	box-shadow: 0 4px 16px rgba(56,189,248,0.13);
+}

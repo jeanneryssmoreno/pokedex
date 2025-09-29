@@ -1,5 +1,91 @@
-.search-bar { position: relative; width: 100%; max-width: 400px; }
-.search-bar input { width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
-.search-bar__suggestions { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #eee; z-index: 10; max-height: 180px; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
-.search-bar__suggestions li { padding: 8px; cursor: pointer; }
-.search-bar__suggestions li:hover { background: #f0f0f0; }
+
+/* SearchBar moderno y responsivo */
+/* SearchBar moderno, con animaciones suaves y detalles visuales */
+.search-bar {
+	position: relative;
+	width: 100%;
+	max-width: 440px;
+	margin: 0 auto 1.5rem auto;
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	background: var(--card-bg, #fff);
+	border-radius: 24px;
+	box-shadow: 0 2px 16px rgba(56,189,248,0.06);
+	padding: 0.25rem 0.5rem 0.25rem 1rem;
+	transition: box-shadow 0.3s;
+}
+.search-bar:focus-within {
+	box-shadow: 0 4px 24px rgba(99,102,241,0.13);
+}
+
+.search-bar input {
+	flex: 1;
+	padding: 0.75rem 1rem;
+	border-radius: 20px;
+	border: none;
+	background: transparent;
+	color: var(--text-main, #1e293b);
+	font-size: 1.1rem;
+	outline: none;
+	transition: background 0.3s, color 0.3s;
+}
+.search-bar input:focus {
+	background: var(--bg-secondary, #e2e8f0);
+}
+
+.search-bar button {
+	padding: 0.7rem 1.2rem;
+	border-radius: 20px;
+	border: none;
+	background: linear-gradient(90deg, #38bdf8 0%, #6366f1 100%);
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.05rem;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(56,189,248,0.08);
+	transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+	outline: none;
+}
+.search-bar button:hover, .search-bar button:focus {
+	background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
+	transform: translateY(-2px) scale(1.04);
+	box-shadow: 0 4px 16px rgba(99,102,241,0.13);
+}
+
+/* Sugerencias de autocompletado */
+.search-bar__suggestions {
+	position: absolute;
+	top: 110%;
+	left: 0;
+	right: 0;
+	background: var(--card-bg, #fff);
+	border: 1.5px solid var(--card-border, #e2e8f0);
+	z-index: 10;
+	max-height: 220px;
+	overflow-y: auto;
+	list-style: none;
+	margin: 0;
+	padding: 0.25rem 0;
+	border-radius: 16px;
+	box-shadow: 0 4px 16px rgba(56,189,248,0.08);
+	animation: fadeIn 0.2s;
+	backdrop-filter: blur(6px);
+}
+.search-bar__suggestions li {
+	padding: 0.7rem 1.2rem;
+	cursor: pointer;
+	color: var(--text-main, #1e293b);
+	font-size: 1.05rem;
+	transition: background 0.2s, color 0.2s, padding-left 0.2s;
+}
+.search-bar__suggestions li:hover {
+	background: var(--bg-secondary, #e2e8f0);
+	color: #2563eb;
+	padding-left: 2rem;
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}

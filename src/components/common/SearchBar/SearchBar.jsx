@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import './SearchBar.css'; // Importa los estilos modernos y animaciones
 
 const SearchBar = ({ suggestions, onSearch, value, onChange }) => {
   const [showSuggestions, setShowSuggestions] = useState(false);
