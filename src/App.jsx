@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import PokemonCard from './components/pokemon/PokemonCard';
@@ -6,6 +5,7 @@ import PokemonDetail from './components/pokemon/PokemonDetail';
 import { usePokemonList } from './hooks/usePokemon';
 import SearchBar from './components/common/SearchBar';
 import FilterPanel from './components/common/FilterPanel';
+import { useFavorites } from './hooks/useFavorites';
 import './App.css';
 
 
@@ -21,6 +21,7 @@ function HomePage() {
   });
   const { pokemonList, loading, error } = usePokemonList(0, 151); // Puedes ajustar el límite
   const navigate = useNavigate();
+  const { favorites } = useFavorites();
 
   // Sugerencias para autocompletado
   const suggestions = pokemonList.map(p => `${p.name}`);
@@ -58,7 +59,9 @@ function HomePage() {
       const [min, max] = genRanges[gen] || [1, 151];
       matchesGen = pokemon.id >= min && pokemon.id <= max;
     }
-    return matchesSearch && matchesType && matchesGen;
+    // Filtro por favoritos
+    const matchesFavorite = !filters.showFavorites || favorites.includes(pokemon.id);
+    return matchesSearch && matchesType && matchesGen && matchesFavorite;
   });
 
   return (
@@ -107,22 +110,17 @@ function HomePage() {
 }
 
 function App() {
-  // --- SISTEMA DE TEMA CLARO/OSCURO ---
-  // Estado para el tema, persistido en localStorage
+  // Tema claro/oscuro
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
-
-  // Efecto: actualiza el atributo data-theme y guarda preferencia
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  // Alterna entre tema claro y oscuro
   const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
 
   return (
     <div className={`theme-${theme}`}>
-      {/* Botón flotante para cambiar tema */}
       <button
         className="theme-toggle"
         onClick={toggleTheme}
@@ -131,7 +129,6 @@ function App() {
       >
         {theme === 'light' ? '🌙 Modo Oscuro' : '☀️ Modo Claro'}
       </button>
-      {/* Rutas principales de la app */}
       <Router>
         <Routes>
           <Route path="/" element={<HomePage />} />
