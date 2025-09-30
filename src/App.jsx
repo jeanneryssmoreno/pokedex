@@ -14,12 +14,14 @@ function HomePage() {
   const [search, setSearch] = useState(() => localStorage.getItem('search') || '');
   const [filters, setFilters] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('filters')) || { type: '', generation: '' };
+      return JSON.parse(localStorage.getItem('filters')) || { type: '', generation: '', showFavorites: false };
     } catch {
-      return { type: '', generation: '' };
+      return { type: '', generation: '', showFavorites: false };
     }
   });
-  const { pokemonList, loading, error } = usePokemonList(0, 151); // Puedes ajustar el límite
+  // Cambia el límite para cargar todos los Pokémon hasta la gen 9
+  const MAX_POKEMON_ID = 1025; // Gen 9
+  const { pokemonList, loading, error } = usePokemonList(0, MAX_POKEMON_ID);
   const navigate = useNavigate();
   const { favorites } = useFavorites();
 
@@ -40,15 +42,7 @@ function HomePage() {
 
   // Filtrado por búsqueda y filtros
   const filteredList = pokemonList.filter((pokemon) => {
-    // Filtro por nombre o número
-    const matchesSearch =
-      !search ||
-      pokemon.name.toLowerCase().includes(search.toLowerCase()) ||
-      pokemon.id.toString() === search;
-    // Filtro por tipo
-    const matchesType =
-      !filters.type || pokemon.types.some(t => t.type.name === filters.type);
-    // Filtro por generación (ejemplo: Gen 1 = id 1-151, Gen 2 = 152-251, etc.)
+    // Filtro por generación
     let matchesGen = true;
     if (filters.generation) {
       const gen = Number(filters.generation);
@@ -61,6 +55,14 @@ function HomePage() {
     }
     // Filtro por favoritos
     const matchesFavorite = !filters.showFavorites || favorites.includes(pokemon.id);
+    // Filtro por tipo
+    const matchesType =
+      !filters.type || pokemon.types.some(t => t.type.name === filters.type);
+    // Filtro por búsqueda
+    const matchesSearch =
+      !search ||
+      pokemon.name.toLowerCase().includes(search.toLowerCase()) ||
+      pokemon.id.toString() === search;
     return matchesSearch && matchesType && matchesGen && matchesFavorite;
   });
 
