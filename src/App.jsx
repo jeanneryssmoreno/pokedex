@@ -19,9 +19,7 @@ function HomePage() {
       return { type: '', generation: '', showFavorites: false };
     }
   });
-  // Cambia el límite para cargar todos los Pokémon hasta la gen 9
-  const MAX_POKEMON_ID = 1025; // Gen 9
-  const { pokemonList, loading, error } = usePokemonList(0, MAX_POKEMON_ID);
+  const { pokemonList, loading, error } = usePokemonList(0, 151); // Puedes ajustar el límite
   const navigate = useNavigate();
   const { favorites } = useFavorites();
 
@@ -42,10 +40,18 @@ function HomePage() {
 
   // Filtrado por búsqueda y filtros
   const filteredList = pokemonList.filter((pokemon) => {
-    // Filtro por generación
+    // Filtro por nombre o número
+    const matchesSearch =
+      !search ||
+      pokemon.name.toLowerCase().includes(search.toLowerCase()) ||
+      pokemon.id.toString() === search;
+    // Filtro por tipo
+    const matchesType =
+      !filters.type || pokemon.types.some(t => t.type.name === filters.type);
+    // Filtro por generación (ejemplo: Gen 1 = id 1-151, Gen 2 = 152-251, etc.)
     let matchesGen = true;
-    if (filters.generation) {
-      const gen = Number(filters.generation);
+    if (filters.generation && filters.generation !== '') {
+      const gen = parseInt(filters.generation, 10);
       const genRanges = {
         1: [1, 151], 2: [152, 251], 3: [252, 386], 4: [387, 493],
         5: [494, 649], 6: [650, 721], 7: [722, 809], 8: [810, 905], 9: [906, 1025]
@@ -55,14 +61,6 @@ function HomePage() {
     }
     // Filtro por favoritos
     const matchesFavorite = !filters.showFavorites || favorites.includes(pokemon.id);
-    // Filtro por tipo
-    const matchesType =
-      !filters.type || pokemon.types.some(t => t.type.name === filters.type);
-    // Filtro por búsqueda
-    const matchesSearch =
-      !search ||
-      pokemon.name.toLowerCase().includes(search.toLowerCase()) ||
-      pokemon.id.toString() === search;
     return matchesSearch && matchesType && matchesGen && matchesFavorite;
   });
 

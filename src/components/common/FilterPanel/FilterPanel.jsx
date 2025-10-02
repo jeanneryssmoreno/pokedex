@@ -11,12 +11,19 @@ const GENERATIONS = [1,2,3,4,5,6,7,8,9];
 const FilterPanel = ({ filters, onChange }) => {
   const [type, setType] = useState(filters.type || '');
   const [generation, setGeneration] = useState(filters.generation || '');
-  const [showFavorites, setShowFavorites] = useState(false);
+  const [showFavorites, setShowFavorites] = useState(filters.showFavorites || false);
   const { favorites } = useFavorites();
+
+  // Sincronizar con los filtros externos cuando cambien
+  useEffect(() => {
+    setType(filters.type || '');
+    setGeneration(filters.generation || '');
+    setShowFavorites(filters.showFavorites || false);
+  }, [filters]);
 
   useEffect(() => {
     onChange({ type, generation, showFavorites });
-  }, [type, generation, showFavorites]);
+  }, [type, generation, showFavorites, onChange]);
 
   return (
     <div className="filter-panel">

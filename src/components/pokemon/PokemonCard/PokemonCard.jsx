@@ -24,14 +24,34 @@ const PokemonCard = ({ pokemonId, pokemonData = null, onClick = null }) => {
       setError(err.message);
     } finally {
       setLoading(false);
-    if (!pokemon) {
-      return null;
-    }}};
+    }
+  };
 
-    const { isFavorite, toggleFavorite } = useFavorites();
-    const primaryType = pokemon?.types[0]?.type.name || 'normal';
-    const primaryTypeColor = getTypeColor(primaryType);
-    const typeGradients = {
+  const { isFavorite, toggleFavorite } = useFavorites();
+
+  if (loading) {
+    return (
+      <div className="pokemon-card pokemon-card--loading">
+        <div className="pokemon-card__skeleton">Cargando...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="pokemon-card pokemon-card--error">
+        <div className="pokemon-card__error">Error: {error}</div>
+      </div>
+    );
+  }
+
+  if (!pokemon) {
+    return null;
+  }
+
+  const primaryType = pokemon?.types[0]?.type.name || 'normal';
+  const primaryTypeColor = getTypeColor(primaryType);
+  const typeGradients = {
       normal: 'linear-gradient(135deg, #A8A77A 0%, #f8fafc 100%)',
       fire: 'linear-gradient(135deg, #FF6F3C 0%, #FFD6B0 100%)',
       water: 'linear-gradient(135deg, #4D91FF 0%, #B0E0FF 100%)',
@@ -50,16 +70,19 @@ const PokemonCard = ({ pokemonId, pokemonData = null, onClick = null }) => {
       dark: 'linear-gradient(135deg, #705746 0%, #D6C7B0 100%)',
       steel: 'linear-gradient(135deg, #B7B7CE 0%, #E0E0F7 100%)',
       fairy: 'linear-gradient(135deg, #F7B6F7 0%, #FFF0FA 100%)',
-    };
-    const cardBg = typeGradients[primaryType] || typeGradients['normal'];
-    const stats = pokemon?.stats.reduce((acc, stat) => {
-      acc[stat.stat?.name] = stat.base_stat;
-      return acc;
-    }, {});
-   const handleClick = () => {
-      if (onClick) onClick(pokemon);
-    }
-    return (
+  };
+  
+  const cardBg = typeGradients[primaryType] || typeGradients['normal'];
+  const stats = pokemon?.stats.reduce((acc, stat) => {
+    acc[stat.stat?.name] = stat.base_stat;
+    return acc;
+  }, {});
+  
+  const handleClick = () => {
+    if (onClick) onClick(pokemon);
+  };
+
+  return (
       <div 
         className="pokemon-card" 
         onClick={handleClick}
@@ -107,8 +130,25 @@ const PokemonCard = ({ pokemonId, pokemonData = null, onClick = null }) => {
             }}
           />
         </div>
-        {/* ...resto de la card... */}
+        <div className="pokemon-card__info">
+          <h3 className="pokemon-card__name">{pokemon?.name}</h3>
+          <div className="pokemon-card__stats">
+            <div className="pokemon-card__stat">
+              <span className="pokemon-card__stat-label">HP</span>
+              <span className="pokemon-card__stat-value">{stats?.hp || 0}</span>
+            </div>
+            <div className="pokemon-card__stat">
+              <span className="pokemon-card__stat-label">ATK</span>
+              <span className="pokemon-card__stat-value">{stats?.attack || 0}</span>
+            </div>
+            <div className="pokemon-card__stat">
+              <span className="pokemon-card__stat-label">DEF</span>
+              <span className="pokemon-card__stat-value">{stats?.defense || 0}</span>
+            </div>
+          </div>
+        </div>
       </div>
-    )};
+  );
+};
 
 export default PokemonCard;
