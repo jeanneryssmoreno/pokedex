@@ -14,9 +14,9 @@ function HomePage() {
   const [search, setSearch] = useState(() => localStorage.getItem('search') || '');
   const [filters, setFilters] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('filters')) || { type: '', generation: '', showFavorites: false };
+      return JSON.parse(localStorage.getItem('filters')) || { type: '', generation: '' };
     } catch {
-      return { type: '', generation: '', showFavorites: false };
+      return { type: '', generation: '' };
     }
   });
   const { pokemonList, loading, error } = usePokemonList(0, 151); // Puedes ajustar el límite
@@ -50,8 +50,8 @@ function HomePage() {
       !filters.type || pokemon.types.some(t => t.type.name === filters.type);
     // Filtro por generación (ejemplo: Gen 1 = id 1-151, Gen 2 = 152-251, etc.)
     let matchesGen = true;
-    if (filters.generation && filters.generation !== '') {
-      const gen = parseInt(filters.generation, 10);
+    if (filters.generation) {
+      const gen = Number(filters.generation);
       const genRanges = {
         1: [1, 151], 2: [152, 251], 3: [252, 386], 4: [387, 493],
         5: [494, 649], 6: [650, 721], 7: [722, 809], 8: [810, 905], 9: [906, 1025]
@@ -125,7 +125,36 @@ function App() {
         className="theme-toggle"
         onClick={toggleTheme}
         aria-label="Cambiar tema"
-        style={{position:'fixed',top:16,right:16,zIndex:1000,padding:'0.5rem 1rem',borderRadius:'20px',border:'none',background:'#e2e8f0',color:'#1e293b',fontWeight:600,cursor:'pointer',boxShadow:'0 2px 8px rgba(0,0,0,0.08)'}}
+        style={{ 
+          position: 'fixed', 
+          top: 20, 
+          right: 20, 
+          zIndex: 1000, 
+          padding: '1rem 1.5rem', 
+          borderRadius: '25px', 
+          border: '1px solid rgba(255, 255, 255, 0.2)', 
+          background: 'rgba(255, 255, 255, 0.1)', 
+          backdropFilter: 'blur(20px)',
+          color: 'rgba(255, 255, 255, 0.9)', 
+          fontWeight: 600, 
+          fontSize: '0.9rem',
+          cursor: 'pointer', 
+          boxShadow: '0 8px 32px rgba(31, 38, 135, 0.37)',
+          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem'
+        }}
+        onMouseEnter={(e) => {
+          e.target.style.transform = 'translateY(-2px)';
+          e.target.style.boxShadow = '0 12px 40px rgba(31, 38, 135, 0.5)';
+          e.target.style.background = 'rgba(255, 255, 255, 0.15)';
+        }}
+        onMouseLeave={(e) => {
+          e.target.style.transform = 'translateY(0)';
+          e.target.style.boxShadow = '0 8px 32px rgba(31, 38, 135, 0.37)';
+          e.target.style.background = 'rgba(255, 255, 255, 0.1)';
+        }}
       >
         {theme === 'light' ? '🌙 Modo Oscuro' : '☀️ Modo Claro'}
       </button>
